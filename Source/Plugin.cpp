@@ -10,7 +10,7 @@ struct Proc : juce::AudioProcessor {
     Proc() : AudioProcessor (BusesProperties().withInput ("In", juce::AudioChannelSet::stereo()).withOutput ("Out", juce::AudioChannelSet::stereo())) {
         addParameter (in = new juce::AudioParameterFloat ({ "in", 1 }, "Input Volume", -60.0f, 12.0f, 0.0f));
         addParameter (out = new juce::AudioParameterFloat ({ "out", 1 }, "Output Volume", -60.0f, 6.0f, 0.0f));
-        addParameter (head = new juce::AudioParameterInt ({ "head", 1 }, "VU Headroom", 4, 26, 18));
+        addParameter (head = new juce::AudioParameterInt ({ "head", 1 }, "VU Headroom", 4, 26, 9));
     }
     void prepareToPlay (double s, int) override { sr = s; ring.rate = (int) s; }
     void releaseResources() override {}
