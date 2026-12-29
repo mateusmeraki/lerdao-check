@@ -11,3 +11,23 @@ jobs:
         with:
           name: LerdaoCheck-VST3
           path: build/LerdaoCheck_artefacts/Release/VST3
+
+          
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configure CMake (Universal Mac Intel + Apple Silicon)
+        run: cmake -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
+
+      - name: Build VST3
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload Mac Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LerdaoCheck-Mac-VST3
+          path: build/*_artefacts/Release/VST3/*.vst3
