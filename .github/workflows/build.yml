@@ -13,8 +13,8 @@ jobs:
           path: build/LerdaoCheck_artefacts/Release/VST3
 
           
-  build-mac:
-    runs-on: macos-latest
+  build-mac: 
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
         with:
